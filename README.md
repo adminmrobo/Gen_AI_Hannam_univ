@@ -26,6 +26,12 @@
 
 ![타이틀 화면](screenshot.png)
 
+## 📝 기말고사 시뮬레이션 (새로 추가)
+
+기말고사 범위(제5·6·7장)는 별도 폴더 [`final/`](final/)에 있습니다. 같은 엔진으로 움직이는 50문제 모의고사와 장별 해설집 PDF 3종입니다.
+
+> ▶ **기말고사 바로 플레이**: https://adminmrobo.github.io/Gen_AI_Hannam_univ/final/ · 자세한 내용은 [final/README.md](final/README.md)
+
 ## 언어
 
 이 시리즈는 한국어 원본과 외국어판 6개로 볼 수 있다.
@@ -62,6 +68,7 @@
 ```
 index.html    ← 시뮬레이션 본체 (단일 파일 — 이미지·음향 전부 내장)
 pdfs/         ← 챕터별 모의고사 PDF 3종
+final/        ← 기말고사 시뮬레이션 (제5·6·7장 · index.html · pdfs/ · tools/)
 .nojekyll     ← GitHub Pages Jekyll 처리 비활성화
 screenshot.png / README.md
 ```
