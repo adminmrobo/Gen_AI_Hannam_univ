@@ -9,9 +9,14 @@
 
 | 장 | 제목 | 주요 내용 | 교안 PDF |
 |---|---|---|---|
-| 제5장 | 프롬프트 엔지니어링 활용 — 창업 업종분석 (카페 · 패션몰) | 5단계 흐름 · 패션 퍼널과 민감도 · 카페 7단계 · RTP-ASK-FC · 문제 분해 7단계 · 브랜딩 자산 | [ch05_lecture.pdf](https://adminmrobo.github.io/generative-ai-prompt-strategy/docs/pdf/ch05_lecture.pdf) |
-| 제6장 | 프롬프트 엔지니어링 활용 — 창업 프로세스 실습 | R·T·P·A·S·K·F·C 8뼈대 · SMART · 가격 자기일관성 · 샘플링 투표 · 선택추론 · REACT · RAG · 생각트리 · 브랜드 8단계 | [ch06_lecture.pdf](https://adminmrobo.github.io/generative-ai-prompt-strategy/docs/pdf/ch06_lecture.pdf) |
+| 제5장 | 프롬프트 엔지니어링 활용 — 창업 업종분석 (카페 · 패션몰) | RTP-ASK-FC 8요소 · 문제 분해 7단계 · 프롬프트 활용 원칙 · 창업 기본 용어(MVP · 퍼널 · 손익분기점 · 객단가 등) | [ch05_lecture.pdf](https://adminmrobo.github.io/generative-ai-prompt-strategy/docs/pdf/ch05_lecture.pdf) |
+| 제6장 | 프롬프트 엔지니어링 활용 — 창업 프로세스 실습 | R·T·P·A·S·K·F·C 8뼈대 · 자기일관성 · 샘플링 투표 · 선택추론 · REACT · 전문가 역할극 · RAG · 생각트리 · 브랜드 에셋 프롬프트 · 창업 기본 용어(SMART · KPI · 페르소나 · CTA) | [ch06_lecture.pdf](https://adminmrobo.github.io/generative-ai-prompt-strategy/docs/pdf/ch06_lecture.pdf) |
 | 제7장 | 캐릭터 디자인을 위한 프롬프트 | 6요소 · 도구별 역할 · 멀티모달 · 시점과 앵글 · 감정 강도 · R-T-S-C · Stickman · JSON 사양서 · 샷 타입 · 3점 조명 | [ch07_lecture.pdf](https://adminmrobo.github.io/generative-ai-prompt-strategy/docs/pdf/ch07_lecture.pdf) |
+
+## 출제 방침
+
+- 5·6장도 **프롬프트와 생성형 AI 활용이 중심**입니다. 8요소·뼈대, 문제 분해, 고급 프롬프트 기법, AI 결과물 점검을 주로 묻습니다.
+- 창업 내용(카페·패션몰 분석)은 배경지식으로만 다룹니다. 키워드·주요 용어·기본 상식을 묻는 수준이고, 계산이나 깊은 이론은 내지 않습니다. 이런 문항에는 "창업 용어" 표시가 붙어 있습니다.
 
 ## 구성
 

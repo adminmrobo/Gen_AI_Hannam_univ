@@ -105,8 +105,8 @@ def kg_ld(kg):
 
 MODES = '''<div class="modes">
           <button class="mode" onclick="startExam('full')"><span class="k">★</span><h3>전체 모의고사 · 50문제</h3><p>3개 장에서 비율대로 뽑은 50문항(객관식 24 · 단답식 16 · OX 10) 매 실행마다 새 랜덤 구성</p></button>
-          <button class="mode alt" onclick="startExam('5')"><span class="k">5</span><h3>제5장 · 25문제</h3><p>창업 업종분석 — 5단계 흐름 · 패션 퍼널 · 카페 7단계 · RTP-ASK-FC · 문제 분해</p></button>
-          <button class="mode alt" onclick="startExam('6')"><span class="k">6</span><h3>제6장 · 25문제</h3><p>창업 프로세스 실습 — R·T·P·A·S·K·F·C · SMART · REACT · RAG · 생각트리 · 브랜드</p></button>
+          <button class="mode alt" onclick="startExam('5')"><span class="k">5</span><h3>제5장 · 25문제</h3><p>프롬프트 설계 — RTP-ASK-FC 8요소 · 문제 분해 7단계 · 활용 원칙 · 창업 기본 용어</p></button>
+          <button class="mode alt" onclick="startExam('6')"><span class="k">6</span><h3>제6장 · 25문제</h3><p>고급 프롬프트 기법 — 8뼈대 · 자기일관성 · 샘플링 투표 · REACT · RAG · 생각트리 · 창업 기본 용어</p></button>
           <button class="mode alt" onclick="startExam('7')"><span class="k">7</span><h3>제7장 · 25문제</h3><p>캐릭터 디자인 프롬프트 — 6요소 · 시점·앵글 · 감정 강도 · R-T-S-C · 사양서 · 조명</p></button>
         </div>'''
 
