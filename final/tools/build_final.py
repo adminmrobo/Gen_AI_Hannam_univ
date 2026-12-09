@@ -104,7 +104,7 @@ def kg_ld(kg):
 
 
 MODES = '''<div class="modes">
-          <button class="mode" onclick="startExam('full')"><span class="k">★</span><h3>전체 모의고사 · 50문제</h3><p>3개 장에서 비율대로 뽑은 50문항(객관식 24 · 단답식 16 · OX 10) 매 실행마다 새 랜덤 구성</p></button>
+          <button class="mode" onclick="startExam('full')"><span class="k">★</span><h3>전체 모의고사 · 50문제</h3><p>3개 장에서 비율대로 뽑은 50문항(객관식 20 · 단답식 20 · OX 10, 실제 시험과 같은 구성) 매 실행마다 새 랜덤 구성</p></button>
           <button class="mode alt" onclick="startExam('5')"><span class="k">5</span><h3>제5장 · 25문제</h3><p>프롬프트 설계 — RTP-ASK-FC 8요소 · 문제 분해 7단계 · 활용 원칙 · 창업 기본 용어</p></button>
           <button class="mode alt" onclick="startExam('6')"><span class="k">6</span><h3>제6장 · 25문제</h3><p>고급 프롬프트 기법 — 8뼈대 · 자기일관성 · 샘플링 투표 · REACT · RAG · 생각트리 · 창업 기본 용어</p></button>
           <button class="mode alt" onclick="startExam('7')"><span class="k">7</span><h3>제7장 · 25문제</h3><p>캐릭터 디자인 프롬프트 — 6요소 · 시점·앵글 · 감정 강도 · R-T-S-C · 사양서 · 조명</p></button>
@@ -112,7 +112,7 @@ MODES = '''<div class="modes">
 
 NOTICE = ('<p class="notice"><b>플레이 방법</b> — 객관식은 클릭, OX는 O/X 버튼으로 응답하세요. 단답식은 [정답 확인] 후 스스로 채점합니다. '
           '문항마다 해설과 <b>교안 PDF의 쪽</b>이 함께 나오고, 쪽 표시를 누르면 그 쪽이 바로 열립니다. 타이머가 다 되면 오답 처리되니 서두르세요! '
-          '타이머·효과음은 토글로 언제든 끌 수 있습니다. 최종 점수에 따라 연구원의 표정이 달라집니다. (1~4번 키 · O/X · Enter 지원)</p>'
+          '단답식은 사례를 읽고 해당하는 개념·용어(명사)로 답합니다. 타이머·효과음은 토글로 언제든 끌 수 있습니다. 최종 점수에 따라 연구원의 표정이 달라집니다. (1~4번 키 · O/X · Enter 지원)</p>'
           '<p class="notice"><b>시험 범위</b> — 제5장 창업 업종분석 · 제6장 창업 프로세스 실습 · 제7장 캐릭터 디자인을 위한 프롬프트. '
           '장별 해설집 PDF: <a href="pdfs/mock-final-ch5.pdf">5장</a> · <a href="pdfs/mock-final-ch6.pdf">6장</a> · <a href="pdfs/mock-final-ch7.pdf">7장</a> · '
           '<a href="../">← 중간고사 시뮬레이션</a></p>')
@@ -125,6 +125,15 @@ TIERS = '''const TIERS=[
   {min:40,face:"sleep",t:"😴 졸면서 푼 거 아니지?",m:"멍해진 표정이 말해 준다. 오늘은 쉬고, 내일 해설집과 함께 다시 풀어 보자."},
   {min:0,face:"cry",t:"😭 눈물의 재도전",m:"괜찮다, 그래서 시뮬레이션이 있는 것이다. 틀린 문항 해설을 모두 보고 다시 도전!"}
 ];'''
+
+
+REMAP_JS = r'''function remapExpl(e,order){
+  const C="①②③④";
+  e=e.replace(/[①②③④]/g,ch=>C[order.indexOf(C.indexOf(ch))]);
+  return e.replace(/([①②③④])(은|는|이|가)/g,(m,c,p)=>{const b=(c==="①"||c==="③");
+    const t=(p==="은"||p==="는")?(b?"은":"는"):(b?"이":"가"); return c+t;});
+}
+'''
 
 
 def hero_data():
@@ -155,13 +164,22 @@ def build_page():
     names = {c: f'제{c}장 {B.CH[c]["short"]}' for c in CHS}
     s = re.sub(r'const CH_NAME = \{.*?\};', 'const CH_NAME = ' + json.dumps(names, ensure_ascii=False) + ';', s, count=1)
     s = s.replace('["1","2","4"]', '["5","6","7"]')
+    # 실제 시험지 구성(객관식 20 · 단답식 20 · OX 10)에 맞춘다
     s = s.replace('const plan={"1":{mc:8,short:5,ox:3},"2":{mc:8,short:5,ox:3},"4":{mc:8,short:6,ox:4}};',
-                  'const plan={"5":{mc:8,short:5,ox:3},"6":{mc:8,short:5,ox:3},"7":{mc:8,short:6,ox:4}};')
+                  'const plan={"5":{mc:7,short:7,ox:3},"6":{mc:7,short:7,ox:3},"7":{mc:6,short:6,ox:4}};')
+    assert '"5":{mc:7,short:7,ox:3}' in s
+    s = s.replace('const TSEC = {mc:30, ox:20, short:45};', 'const TSEC = {mc:30, ox:20, short:60};')
+    s = s.replace('단답 45초', '단답 60초').replace('단답식 45초', '단답식 60초')
+    s = s.replace('// 비율 배합: 객관식 24 + 단답식 16 + OX 10 = 50', '// 실제 시험 구성: 객관식 20 + 단답식 20 + OX 10 = 50')
     s = s.replace('const colors={"1":"#6f9bff","2":"#ff77b0","4":"#ffd166"};', 'const colors={"5":"#6f9bff","6":"#ff77b0","7":"#ffd166"};')
     s = re.sub(r'const TIERS=\[.*?\];', TIERS, s, count=1, flags=re.S)
     # 정답 번호(1~4)를 0부터 세는 셔플 순서와 맞춘다 (중간고사 엔진의 한 자리 밀림 수정)
     s = s.replace('it.shAns=order.indexOf(it.ans);', 'it.shAns=order.indexOf(it.ans-1);')
     assert 'order.indexOf(it.ans-1)' in s
+    # 보기를 섞은 뒤 해설 속 ①~④ 언급도 화면 순서에 맞게 바꾼다 (조사 받침까지)
+    s = s.replace('it.shAns=order.indexOf(it.ans-1);', 'it.shAns=order.indexOf(it.ans-1); it.expl=remapExpl(it.expl,order);', 1)
+    s = s.replace('function startExam(mode){', REMAP_JS + 'function startExam(mode){', 1)
+    assert 'remapExpl(it.expl,order)' in s
     s = s.replace('.loc{color:var(--dim); font-size:11px;}',
                   '.loc{color:var(--dim); font-size:11px;}\n.loc a{color:var(--amber); text-decoration:underline dotted; text-underline-offset:3px;}\n.notice a{color:var(--blue);}')
     # 6) 지식 색인
@@ -186,7 +204,10 @@ def build_page():
     s = s.replace('<script src="kg/kgx.js"></script>', '<script src="../kg/kgx.js"></script>')
     s = s.replace('<meta name="dcterms.isPartOf" content="기말고사 시뮬레이션 — 생성형 AI의 활용전략">',
                   '<meta name="dcterms.isPartOf" content="생성형 AI의 활용전략 — 시험 시뮬레이션">')
-    # 7) 검사
+    # 7) 핵심 정리 · PDF로 뽑기
+    import extras
+    s = extras.apply(s)
+    # 8) 검사
     for w in ['중간고사 리뷰', '"1":', 'startExam(\'1\')']:
         assert w not in s, w
     bad = [w for w in FORBID if w in re.sub(r'base64,[A-Za-z0-9+/=]+', '', s)]
@@ -259,6 +280,19 @@ def build_pdfs():
             pg.pdf(path=out, format='A4', print_background=True, display_header_footer=True,
                    header_template='<div></div>', footer_template=foot,
                    margin={'top': '16mm', 'bottom': '18mm', 'left': '15mm', 'right': '15mm'})
+            print(out, os.path.getsize(out) // 1024, 'KB')
+        # 페이지의 'PDF로 뽑기'와 똑같은 출력으로 전체판 3종을 미리 만든다
+        pg = br.new_page()
+        pg.goto('file://' + os.path.join(FINAL, 'index.html'))
+        pg.wait_for_timeout(300)
+        for kind, name in [('full', 'final-quiz-all'), ('sheet', 'final-worksheet-all'), ('summary', 'final-summary')]:
+            pg.evaluate(f'buildPrint("{kind}","all")')
+            pg.emulate_media(media='print')
+            out = os.path.join(FINAL, 'pdfs', name + '.pdf')
+            pg.pdf(path=out, format='A4', print_background=True, display_header_footer=True,
+                   header_template='<div></div>', footer_template=foot,
+                   margin={'top': '16mm', 'bottom': '18mm', 'left': '15mm', 'right': '15mm'})
+            pg.evaluate('endPrint()')
             print(out, os.path.getsize(out) // 1024, 'KB')
         br.close()
 
