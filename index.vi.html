@@ -414,7 +414,7 @@ function startExam(mode){
     sel=shuffle(pool[mode].slice());
   }
   // 선택지 셔플(객관식)
-  for(const it of sel){ if(it.type==="mc"){ const order=shuffle(it.opts.map((o,i)=>i)); it.shOpts=order.map(i=>it.opts[i]); it.shAns=order.indexOf(it.ans); } }
+  for(const it of sel){ if(it.type==="mc"){ const order=shuffle(it.opts.map((o,i)=>i)); it.shOpts=order.map(i=>it.opts[i]); it.shAns=order.indexOf(it.ans-1); } }
   list=sel; idx=0; okCnt=0; streak=0; wrong=[]; perCh={};
   for(const it of list){ perCh[it.ch]=perCh[it.ch]||{ok:0,n:0}; }
   document.getElementById("q-mode").textContent = mode==="full" ? "Đề thi thử toàn phần · 50 câu" : CH_NAME[mode]+" · 25 câu";
